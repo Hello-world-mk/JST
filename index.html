@@ -7,8 +7,54 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="clock.js" defer></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      background: #fff;
+      color: #111;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    #clock {
+      font-size: clamp(4rem, 18vw, 14rem);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+  </style>
+  <script defer>
+    const clock = document.getElementById("clock");
+
+    const formatter = new Intl.DateTimeFormat("ja-JP", {
+      timeZone: "Asia/Tokyo",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    });
+
+    function updateClock() {
+      const now = new Date();
+      const time = formatter.format(now);
+
+      clock.dateTime = now.toISOString();
+      clock.textContent = time;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
 </head>
 <body>
   <main>
