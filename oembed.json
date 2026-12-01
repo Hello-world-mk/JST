@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "type": "rich",
+  "title": "JST Clock",
+  "author_name": "JST Clock",
+  "provider_name": "JST Clock",
+  "provider_url": "https://hello-world-mk.github.io/",
+  "html": "<iframe src=\"https://hello-world-mk.github.io/JST-Clock/\" width=\"600\" height=\"200\" style=\"border:0;\" loading=\"lazy\"></iframe>",
+  "width": 600,
+  "height": 200
+}
